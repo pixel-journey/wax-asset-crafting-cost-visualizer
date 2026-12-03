@@ -21,3 +21,14 @@ export function shares(parts: readonly Part[]): { ok: false; reason: string } | 
   const rows = parts.map((part) => ({ name: part.name, units: part.units, bps: (part.units * 10_000n) / total }));
   return { ok: true, rows };
 }
+
+/** How many parts in a successful shares() result. */
+export function partCount(rows: readonly { name: string; units: bigint; bps: bigint }[]): number {
+  return rows.length;
+}
+
+/** Dust left by integer division: 10000 − sum of part bps. */
+export function residualBps(rows: readonly { bps: bigint }[]): bigint {
+  const sum = rows.reduce((a, r) => a + r.bps, 0n);
+  return 10_000n - sum;
+}
