@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shares } from "./share";
+import { partCount, residualBps, shares } from "./share";
 
 describe("cost shares", () => {
   it("does not force the basis points to 10000", () => {
@@ -16,6 +16,8 @@ describe("cost shares", () => {
     if (split.ok) {
       const sum = split.rows.reduce((total, row) => total + row.bps, 0n);
       expect(sum).toBe(9999n);
+      expect(residualBps(split.rows)).toBe(1n);
+      expect(partCount(split.rows)).toBe(3);
     }
   });
 
