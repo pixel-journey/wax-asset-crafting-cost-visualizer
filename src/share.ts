@@ -37,3 +37,8 @@ export function residualBps(rows: readonly { bps: bigint }[]): bigint {
 export function isExactSum(rows: readonly { bps: bigint }[]): boolean {
   return residualBps(rows) === 0n;
 }
+
+/** True when the recipe has exactly one cost line. */
+export function isSinglePart(rows: readonly { name: string; units: bigint; bps: bigint }[]): boolean {
+  return partCount(rows) === 1;
+}
