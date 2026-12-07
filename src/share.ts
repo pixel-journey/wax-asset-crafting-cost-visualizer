@@ -32,3 +32,8 @@ export function residualBps(rows: readonly { bps: bigint }[]): bigint {
   const sum = rows.reduce((a, r) => a + r.bps, 0n);
   return 10_000n - sum;
 }
+
+/** True when residual bps is zero (exact 10000 split). */
+export function isExactSum(rows: readonly { bps: bigint }[]): boolean {
+  return residualBps(rows) === 0n;
+}
